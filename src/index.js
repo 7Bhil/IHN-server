@@ -24,6 +24,7 @@ app.use('/api/events', require('./routes/eventRoutes'));
 app.use('/api/formations', require('./routes/formationRoutes'));
 app.use('/api/payments', require('./routes/paymentRoutes'));
 app.use('/api/notifications', require('./routes/notificationRoutes'));
+app.use('/api/certificates', require('./routes/certificateRoutes'));
 
 // Health check / API status
 app.get('/api/health', (req, res) => {
