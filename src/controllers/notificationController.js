@@ -1,9 +1,32 @@
 const Notification = require('../models/Notification');
 const Participant = require('../models/Participant');
 const FormationRegistration = require('../models/FormationRegistration');
+const Subscriber = require('../models/Subscriber');
 const { sendEmail } = require('../utils/mailer');
 
-// @desc    Send bulk email broadcast to participants
+// @desc    Subscribe user email to newsletter
+// @route   POST /api/notifications/subscribe
+// @access  Public
+const subscribeNewsletter = async (req, res) => {
+  try {
+    const { email } = req.body;
+    if (!email) {
+      return res.status(400).json({ message: 'Adresse e-mail requise' });
+    }
+
+    const existing = await Subscriber.findOne({ email });
+    if (existing) {
+      return res.status(200).json({ message: 'Vous êtes déjà inscrit à la newsletter IHN !' });
+    }
+
+    await Subscriber.create({ email });
+    res.status(201).json({ message: 'Inscription à la newsletter réussie ! Merci de votre confiance.' });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc    Send bulk email broadcast to participants & subscribers
 // @route   POST /api/notifications/send-bulk
 // @access  Private/Admin
 const sendBulkNotification = async (req, res) => {
@@ -24,6 +47,11 @@ const sendBulkNotification = async (req, res) => {
     if (targetAudience === 'formations' || targetAudience === 'all') {
       const frmStudents = await FormationRegistration.find().select('email');
       emails.push(...frmStudents.map(s => s.email));
+    }
+
+    if (targetAudience === 'all') {
+      const subscribers = await Subscriber.find().select('email');
+      emails.push(...subscribers.map(s => s.email));
     }
 
     // Unique emails list
@@ -81,4 +109,4 @@ const getNotificationLogs = async (req, res) => {
   }
 };
 
-module.exports = { sendBulkNotification, getNotificationLogs };
+module.exports = { subscribeNewsletter, sendBulkNotification, getNotificationLogs };
