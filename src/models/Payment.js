@@ -13,7 +13,7 @@ const paymentSchema = new mongoose.Schema(
     },
     provider: {
       type: String,
-      enum: ['MTN', 'MOOV'],
+      enum: ['MTN', 'MOOV', 'CELTIS'],
       required: true,
     },
     phone: {
