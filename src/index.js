@@ -4,9 +4,12 @@ const path = require('path');
 require('dotenv').config();
 
 const connectDB = require('./config/db');
+const autoSeed = require('./utils/autoSeed');
 
-// Connect to MongoDB
-connectDB();
+// Connect to MongoDB & Seed Initial DB Data
+connectDB().then(() => {
+  autoSeed();
+});
 
 const app = express();
 
