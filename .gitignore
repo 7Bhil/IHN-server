@@ -1,1 +1,8 @@
+<<<<<<< HEAD
 node_modules\n.env
+=======
+node_modules
+.env
+uploads
+
+>>>>>>> 55920d7 (Initial backend commit)
